@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상세페이지 AI 프롬프트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: 100vh;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section */
+  .section {
+    padding: 32px 24px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1a1a2e;
+    letter-spacing: -0.3px;
+  }
+
+  /* Step 1: Product Type Tabs */
+  .type-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .type-tab {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 16px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .type-tab:hover {
+    border-color: #667eea;
+    background: #f0f0ff;
+  }
+
+  .type-tab.active {
+    border-color: #667eea;
+    background: #f0f0ff;
+    box-shadow: 0 2px 12px rgba(102, 126, 234, 0.2);
+  }
+
+  .type-tab .emoji {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .type-tab .tab-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .type-tab .tab-desc {
+    font-size: 11px;
+    color: #888;
+    display: block;
+  }
+
+  .structure-badge {
+    display: inline-block;
+    background: #667eea;
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .type-description {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 0;
+  }
+
+  .type-description h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+  }
+
+  .type-description p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  /* Step 2: Prompt Section */
+  .prompt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .prompt-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+
+  .copy-btn {
+    background: #667eea;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .copy-btn:hover {
+    background: #5a6fd6;
+    transform: translateY(-1px);
+  }
+
+  .copy-btn:active {
+    transform: translateY(0);
+  }
+
+  .copy-btn.copied {
+    background: #27ae60;
+  }
+
+  .prompt-code {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: auto;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  .prompt-code .highlight {
+    color: #ffd43b;
+  }
+
+  .prompt-code .section-mark {
+    color: #74b9ff;
+  }
+
+  .prompt-code .bracket {
+    color: #a8e6cf;
+  }
+
+  /* Steps Guide */
+  .steps-guide {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #f8f9fa;
+    border-radius: 10px;
+  }
+
+  .step-num {
+    background: #667eea;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  .step-text strong {
+    color: #1a1a2e;
+  }
+
+  /* Tip Box */
+  .tip-box {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .tip-box .tip-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .tip-box .tip-content {
+    font-size: 14px;
+    color: #5d4037;
+    line-height: 1.6;
+  }
+
+  .tip-box .tip-content strong {
+    color: #e65100;
+  }
+
+  .tip-box .tip-content a {
+    color: #667eea;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  /* 3 Part Structure */
+  .structure-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+
+  .structure-card {
+    flex: 1;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  .structure-card .part-label {
+    font-size: 11px;
+    color: #667eea;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .structure-card .part-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+  }
+
+  .structure-card .part-desc {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  .structure-arrow {
+    display: flex;
+    align-items: center;
+    color: #ccc;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .structure-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 0;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 36px 24px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+  }
+
+  .cta-gift {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .cta-section h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .cta-section > p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  /* Comparison Table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .compare-table thead th {
+    background: rgba(255,255,255,0.15);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .compare-table tbody td {
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .compare-table tbody td:first-child {
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .compare-table .dim {
+    opacity: 0.5;
+  }
+
+  .compare-table .bright {
+    font-weight: 700;
+    color: #ffd43b;
+  }
+
+  /* CTA Footer */
+  .cta-footer {
+    margin-top: 8px;
+  }
+
+  .cta-date {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .cta-footer p {
+    font-size: 13px;
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: #eee;
+    margin: 0 24px;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 24px; }
+    .type-tabs { grid-template-columns: repeat(2, 1fr); }
+    .structure-flow { flex-direction: column; gap: 4px; }
+    .structure-arrow { justify-content: center; transform: rotate(90deg); }
+    .prompt-code { font-size: 12px; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">웨비나 등록 감사 선물</div>
+    <h1>상세페이지 AI 프롬프트</h1>
+    <p>내 상품에 맞는 프롬프트로 5분 만에 작성</p>
+  </div>
+
+  <!-- Step 1: Product Type Selection -->
+  <div class="section">
+    <h2 class="section-title">1단계: 내 상품 유형 선택</h2>
+
+    <div class="type-tabs">
+      <div class="type-tab active" data-type="problem" onclick="selectType(this)">
+        <span class="emoji">🎯</span>
+        <span class="tab-name">문제해결형</span>
+        <span class="tab-desc">고민 해결 상품</span>
+      </div>
+      <div class="type-tab" data-type="premium" onclick="selectType(this)">
+        <span class="emoji">✨</span>
+        <span class="tab-name">프리미엄형</span>
+        <span class="tab-desc">스토리 있는 상품</span>
+      </div>
+      <div class="type-tab" data-type="visual" onclick="selectType(this)">
+        <span class="emoji">📸</span>
+        <span class="tab-name">비주얼형</span>
+        <span class="tab-desc">보면 바로 아는 상품</span>
+      </div>
+      <div class="type-tab" data-type="general" onclick="selectType(this)">
+        <span class="emoji">📦</span>
+        <span class="tab-name">일반형</span>
+        <span class="tab-desc">범용 상품</span>
+      </div>
+    </div>
+
+    <div id="type-info">
+      <span class="structure-badge" id="structure-badge">PS 구조 (문제→해결)</span>
+      <div class="type-description">
+        <h3 id="type-title">문제해결형 상품에 적합</h3>
+        <p id="type-desc">고객의 불편함, 고민을 해결해주는 상품 (예: 건강식품, 기능성 제품, 농수산물 등)에 효과적입니다.<br>고객의 문제를 먼저 공감하고, 우리 제품이 해결책임을 보여줍니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Step 2: Prompt Copy -->
+  <div class="section">
+    <h2 class="section-title">2단계: 프롬프트 복사 & 입력</h2>
+
+    <div class="prompt-header">
+      <h3>🤖 상품별 맞춤 AI 프롬프트</h3>
+      <button class="copy-btn" onclick="copyPrompt()">복사</button>
+    </div>
+
+    <div class="prompt-code" id="prompt-code">너는 전환율 높은 상세페이지를 만드는 전문 카피라이터야.
+
+아래 정보를 바탕으로 상세페이지 전체 카피를 작성해줘.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[내 상품 정보] ← 여기만 입력하세요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• 상품명: {상품명 입력}
+• 상품 종류: {예: 농산물, 건강식품, 생활용품 등}
+• 핵심 특징 3가지:
+  1. {가장 큰 장점}
+  2. {두번째 장점}
+  3. {세번째 장점}
+• 타겟 고객: {예: 40-60대 건강 고민 있는 분}
+• 고객의 주요 고민: {이 상품으로 해결되는 문제}
+• 가격대: {예: 3만원대}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 구조] PS 구조 (문제→해결)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+■ 1. 설득 파트 (초반 - 시선 사로잡기)
+┌─────────────────────────────────
+│ • 후킹 문구 (3초 안에 시선 사로잡기)
+│ • 고객의 문제/고민 공감 (2-3개)
+│ • "이런 분께 추천" 체크리스트 (3-4개)
+│ • 우리 제품 = 해결책 제시
+│ • 신뢰 요소 (판매량, 리뷰, 인증 등)
+└─────────────────────────────────
+
+■ 2. 설명 파트 (중반 - 정보 전달)
+┌─────────────────────────────────
+│ • 핵심 소구점 3가지 상세 설명
+│   (각각 제목 + 설명 + 근거)
+│ • 제품 구성/스펙 정리
+│ • 기존 제품과 차별점 비교
+│ • 예상 반론 2가지 미리 해소
+└─────────────────────────────────
+
+■ 3. 안내 파트 (후반 - 구매 유도)
+┌─────────────────────────────────
+│ • Q&A 3개 (자주 묻는 질문)
+│ • 배송/반품 안내
+│ • 마지막 구매 유도 멘트
+└─────────────────────────────────
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 조건]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 모바일에서 읽기 좋게 짧은 문장으로
+2. 한 문단 3줄 이내
+3. 이모지는 최소한으로 (포인트용)
+4. 과장 없이 진정성 있게
+5. 실제 배치 순서대로 작성</div>
+
+    <!-- Steps Guide -->
+    <div class="steps-guide">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>상품 유형</strong> 먼저 선택 → 프롬프트 자동 변경</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>복사</strong> 버튼 클릭 → <strong>Google Gemini</strong>에 붙여넣기</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>{입력}</strong> 부분만 내 상품 정보로 교체</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">결과물 <strong>검토 후 수정</strong>해서 사용</div>
+      </div>
+    </div>
+
+    <!-- Tip Box -->
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div class="tip-content">
+        <strong>Gemini 추천!</strong> 상세페이지 작성은 Google Gemini가 가장 잘해요.<br>
+        <a href="https://gemini.google.com" target="_blank">gemini.google.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Reference: 3 Part Structure -->
+  <div class="section">
+    <h2 class="section-title">참고: 상세페이지 3파트 구조</h2>
+    <p class="structure-subtitle">고객의 구매 여정에 맞춘 설득 흐름</p>
+
+    <div class="structure-flow">
+      <div class="structure-card">
+        <div class="part-label">PART 1</div>
+        <div class="part-title">설득</div>
+        <div class="part-desc">시선 사로잡기<br>신뢰 구축</div>
+      </div>
+      <div class="structure-arrow">→</div>
+      <div class="structure-card">
+        <div class="part-label">PART 2</div>
+        <div class="part-title">설명</div>
+        <div class="part-desc">정보 전달<br>의문점 해소</div>
+      </div>
+      <div class="structure-arrow">→</div>
+      <div class="structure-card">
+        <div class="part-label">PART 3</div>
+        <div class="part-title">안내</div>
+        <div class="part-desc">구매 유도<br>불안 해소</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="cta-section">
+    <div class="cta-gift">🎁</div>
+    <h3>풀세트 키트는 웨비나에서!</h3>
+    <p>끝까지 시청하시면 더 강력한<br>상세페이지 완성 키트를 드려요</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="dim">약식 (지금)</th>
+          <th class="bright">풀세트 (웨비나)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI 프롬프트</td>
+          <td class="dim">1개</td>
+          <td class="bright">5종</td>
+        </tr>
+        <tr>
+          <td>설득 구조 가이드</td>
+          <td class="dim">요약</td>
+          <td class="bright">상세 PDF</td>
+        </tr>
+        <tr>
+          <td>제작 체크리스트</td>
+          <td class="dim">-</td>
+          <td class="bright">4단계</td>
+        </tr>
+        <tr>
+          <td>실제 적용 예시</td>
+          <td class="dim">-</td>
+          <td class="bright">3개</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cta-footer">
+      <div class="cta-date">2월 7일(토) 저녁 8시</div>
+      <p>농수산 온라인판매 AI 자동화 부트캠프<br>웨비나 등록자 전용</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Product type data
+const typeData = {
+  problem: {
+    badge: 'PS 구조 (문제→해결)',
+    title: '문제해결형 상품에 적합',
+    desc: '고객의 불편함, 고민을 해결해주는 상품 (예: 건강식품, 기능성 제품, 농수산물 등)에 효과적입니다.<br>고객의 문제를 먼저 공감하고, 우리 제품이 해결책임을 보여줍니다.',
+    structure: 'PS 구조 (문제→해결)',
+    prompt: `너는 전환율 높은 상세페이지를 만드는 전문 카피라이터야.
+
+아래 정보를 바탕으로 상세페이지 전체 카피를 작성해줘.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[내 상품 정보] ← 여기만 입력하세요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• 상품명: {상품명 입력}
+• 상품 종류: {예: 농산물, 건강식품, 생활용품 등}
+• 핵심 특징 3가지:
+  1. {가장 큰 장점}
+  2. {두번째 장점}
+  3. {세번째 장점}
+• 타겟 고객: {예: 40-60대 건강 고민 있는 분}
+• 고객의 주요 고민: {이 상품으로 해결되는 문제}
+• 가격대: {예: 3만원대}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 구조] PS 구조 (문제→해결)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+■ 1. 설득 파트 (초반 - 시선 사로잡기)
+┌─────────────────────────────────
+│ • 후킹 문구 (3초 안에 시선 사로잡기)
+│ • 고객의 문제/고민 공감 (2-3개)
+│ • "이런 분께 추천" 체크리스트 (3-4개)
+│ • 우리 제품 = 해결책 제시
+│ • 신뢰 요소 (판매량, 리뷰, 인증 등)
+└─────────────────────────────────
+
+■ 2. 설명 파트 (중반 - 정보 전달)
+┌─────────────────────────────────
+│ • 핵심 소구점 3가지 상세 설명
+│   (각각 제목 + 설명 + 근거)
+│ • 제품 구성/스펙 정리
+│ • 기존 제품과 차별점 비교
+│ • 예상 반론 2가지 미리 해소
+└─────────────────────────────────
+
+■ 3. 안내 파트 (후반 - 구매 유도)
+┌─────────────────────────────────
+│ • Q&A 3개 (자주 묻는 질문)
+│ • 배송/반품 안내
+│ • 마지막 구매 유도 멘트
+└─────────────────────────────────
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 조건]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 모바일에서 읽기 좋게 짧은 문장으로
+2. 한 문단 3줄 이내
+3. 이모지는 최소한으로 (포인트용)
+4. 과장 없이 진정성 있게
+5. 실제 배치 순서대로 작성`
+  },
+  premium: {
+    badge: 'BS 구조 (브랜드→스토리)',
+    title: '프리미엄형 상품에 적합',
+    desc: '브랜드 스토리가 있는 고급 상품 (예: 수제품, 장인 제품, 산지직송 등)에 효과적입니다.<br>스토리와 가치를 먼저 전달하고, 프리미엄 이미지를 구축합니다.',
+    structure: 'BS 구조 (브랜드→스토리)',
+    prompt: `너는 전환율 높은 상세페이지를 만드는 전문 카피라이터야.
+
+아래 정보를 바탕으로 상세페이지 전체 카피를 작성해줘.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[내 상품 정보] ← 여기만 입력하세요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• 상품명: {상품명 입력}
+• 상품 종류: {예: 수제품, 프리미엄 식품 등}
+• 브랜드 스토리: {만들게 된 계기, 철학}
+• 핵심 특징 3가지:
+  1. {가장 큰 장점}
+  2. {두번째 장점}
+  3. {세번째 장점}
+• 타겟 고객: {예: 30-50대 가치소비 고객}
+• 가격대: {예: 5만원대}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 구조] BS 구조 (브랜드→스토리)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+■ 1. 설득 파트 (초반 - 브랜드 임팩트)
+┌─────────────────────────────────
+│ • 브랜드 철학/가치 한 줄 후킹
+│ • 만든 사람의 스토리 (진정성)
+│ • "이런 분께 추천" 체크리스트 (3-4개)
+│ • 프리미엄 포인트 강조
+│ • 신뢰 요소 (수상, 인증, 미디어 등)
+└─────────────────────────────────
+
+■ 2. 설명 파트 (중반 - 가치 전달)
+┌─────────────────────────────────
+│ • 핵심 소구점 3가지 상세 설명
+│   (각각 제목 + 설명 + 근거)
+│ • 원료/제조 과정 차별점
+│ • 일반 제품과 비교 (왜 비싼지)
+│ • 고객 후기/사례
+└─────────────────────────────────
+
+■ 3. 안내 파트 (후반 - 구매 유도)
+┌─────────────────────────────────
+│ • Q&A 3개 (자주 묻는 질문)
+│ • 배송/반품 안내
+│ • 마지막 구매 유도 멘트
+└─────────────────────────────────
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 조건]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 모바일에서 읽기 좋게 짧은 문장으로
+2. 한 문단 3줄 이내
+3. 이모지는 최소한으로 (포인트용)
+4. 고급스럽고 감성적인 톤
+5. 실제 배치 순서대로 작성`
+  },
+  visual: {
+    badge: 'VS 구조 (비주얼→스펙)',
+    title: '비주얼형 상품에 적합',
+    desc: '보면 바로 알 수 있는 상품 (예: 패션, 인테리어, 디자인 소품 등)에 효과적입니다.<br>비주얼 임팩트를 먼저 주고, 상세 스펙으로 확신을 줍니다.',
+    structure: 'VS 구조 (비주얼→스펙)',
+    prompt: `너는 전환율 높은 상세페이지를 만드는 전문 카피라이터야.
+
+아래 정보를 바탕으로 상세페이지 전체 카피를 작성해줘.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[내 상품 정보] ← 여기만 입력하세요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• 상품명: {상품명 입력}
+• 상품 종류: {예: 패션, 인테리어, 소품 등}
+• 핵심 특징 3가지:
+  1. {가장 큰 장점}
+  2. {두번째 장점}
+  3. {세번째 장점}
+• 타겟 고객: {예: 20-40대 트렌드 민감층}
+• 주요 사용 장면: {언제, 어디서 쓰는지}
+• 가격대: {예: 2만원대}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 구조] VS 구조 (비주얼→스펙)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+■ 1. 설득 파트 (초반 - 비주얼 임팩트)
+┌─────────────────────────────────
+│ • 한눈에 끌리는 비주얼 카피
+│ • 사용 장면 묘사 (감성적)
+│ • "이런 분께 추천" 체크리스트 (3-4개)
+│ • 트렌드/인기 포인트
+│ • 판매 실적/리뷰 수
+└─────────────────────────────────
+
+■ 2. 설명 파트 (중반 - 디테일 확인)
+┌─────────────────────────────────
+│ • 핵심 소구점 3가지 상세 설명
+│   (각각 제목 + 설명 + 근거)
+│ • 사이즈/색상/소재 상세
+│ • 스타일링/활용 팁
+│ • 예상 반론 2가지 미리 해소
+└─────────────────────────────────
+
+■ 3. 안내 파트 (후반 - 구매 유도)
+┌─────────────────────────────────
+│ • Q&A 3개 (자주 묻는 질문)
+│ • 배송/반품/교환 안내
+│ • 마지막 구매 유도 멘트
+└─────────────────────────────────
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 조건]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 모바일에서 읽기 좋게 짧은 문장으로
+2. 한 문단 3줄 이내
+3. 이모지는 최소한으로 (포인트용)
+4. 감각적이고 세련된 톤
+5. 실제 배치 순서대로 작성`
+  },
+  general: {
+    badge: 'GS 구조 (일반→설득)',
+    title: '일반형 상품에 적합',
+    desc: '범용적인 상품 (예: 생활용품, 식품, 소모품 등)에 효과적입니다.<br>핵심 장점을 명확히 전달하고, 구매 결정을 돕습니다.',
+    structure: 'GS 구조 (일반→설득)',
+    prompt: `너는 전환율 높은 상세페이지를 만드는 전문 카피라이터야.
+
+아래 정보를 바탕으로 상세페이지 전체 카피를 작성해줘.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[내 상품 정보] ← 여기만 입력하세요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• 상품명: {상품명 입력}
+• 상품 종류: {예: 생활용품, 식품, 소모품 등}
+• 핵심 특징 3가지:
+  1. {가장 큰 장점}
+  2. {두번째 장점}
+  3. {세번째 장점}
+• 타겟 고객: {예: 30-50대 실용적인 소비자}
+• 가격대: {예: 1만원대}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 구조] GS 구조 (일반→설득)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+■ 1. 설득 파트 (초반 - 핵심 전달)
+┌─────────────────────────────────
+│ • 핵심 장점 한 줄 후킹
+│ • 이런 경험 있으시죠? (공감 2-3개)
+│ • "이런 분께 추천" 체크리스트 (3-4개)
+│ • 우리 제품이 다른 이유
+│ • 판매 실적/리뷰
+└─────────────────────────────────
+
+■ 2. 설명 파트 (중반 - 정보 전달)
+┌─────────────────────────────────
+│ • 핵심 소구점 3가지 상세 설명
+│   (각각 제목 + 설명 + 근거)
+│ • 제품 구성/용량/스펙
+│ • 사용법/활용 팁
+│ • 예상 반론 2가지 미리 해소
+└─────────────────────────────────
+
+■ 3. 안내 파트 (후반 - 구매 유도)
+┌─────────────────────────────────
+│ • Q&A 3개 (자주 묻는 질문)
+│ • 배송/반품 안내
+│ • 마지막 구매 유도 멘트
+└─────────────────────────────────
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[작성 조건]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 모바일에서 읽기 좋게 짧은 문장으로
+2. 한 문단 3줄 이내
+3. 이모지는 최소한으로 (포인트용)
+4. 과장 없이 진정성 있게
+5. 실제 배치 순서대로 작성`
+  }
+};
+
+function selectType(el) {
+  // Remove active from all tabs
+  document.querySelectorAll('.type-tab').forEach(tab => tab.classList.remove('active'));
+  el.classList.add('active');
+
+  const type = el.dataset.type;
+  const data = typeData[type];
+
+  document.getElementById('structure-badge').textContent = data.badge;
+  document.getElementById('type-title').textContent = data.title;
+  document.getElementById('type-desc').innerHTML = data.desc;
+  document.getElementById('prompt-code').textContent = data.prompt;
+}
+
+function copyPrompt() {
+  const promptText = document.getElementById('prompt-code').textContent;
+  const btn = document.querySelector('.copy-btn');
+
+  navigator.clipboard.writeText(promptText).then(() => {
+    btn.textContent = '복사 완료!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '복사';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    // Fallback for older browsers
+    const textarea = document.createElement('textarea');
+    textarea.value = promptText;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    btn.textContent = '복사 완료!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '복사';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
